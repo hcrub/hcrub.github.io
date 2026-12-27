@@ -1062,9 +1062,17 @@ async _tryFormSubmit() {
     var stopped = false;
 
     function stepWidth() { return items[1].offsetLeft - items[0].offsetLeft; }
+    function homeOpen() {
+      var home = document.getElementById('home');
+      return home && home.classList.contains('is-active');
+    }
     function visibleCount() {
-      var gap = stepWidth() - items[0].offsetWidth;
-      return Math.max(1, Math.floor((track.clientWidth + gap + 1) / stepWidth()));
+      var width = stepWidth();
+      if (!width) return 1;
+      var gap = width - items[0].offsetWidth;
+      var vis = Math.floor((track.clientWidth + gap + 1) / width);
+      if (!isFinite(vis) || vis < 1) return 1;
+      return Math.min(n, vis);
     }
     function loopWidth() { return stepWidth() * n; }
     function wrapScroll() {
@@ -1085,7 +1093,9 @@ async _tryFormSubmit() {
       return xs[i] + (xs[j] - xs[i]) * f;
     }
     function paint(x) {
+      if (!homeOpen()) return;
       var width = stepWidth();
+      if (!width) return;
       var view = track.clientWidth;
       if (x !== null) track.scrollLeft = x * width;
       wrapScroll();
@@ -1116,14 +1126,10 @@ async _tryFormSubmit() {
         dots.forEach(function (dot, i) {
           var start = Math.round(logical) % n;
           var on = false;
-          for (var step = 0; step < vis; step++) if ((start + step) % n === i) on = true;
+          for (var step = 0; step < vis && step < n; step++) if ((start + step) % n === i) on = true;
           dot.classList.toggle('on', on);
         });
       }
-    }
-    function homeOpen() {
-      var home = document.getElementById('home');
-      return home && home.classList.contains('is-active');
     }
     function go(delta) {
       wrapScroll();
@@ -1165,6 +1171,10 @@ async _tryFormSubmit() {
     function frame(now) {
       var dt = last === null ? 0 : Math.min(0.1, (now - last) / 1000);
       last = now;
+      if (!homeOpen()) {
+        requestAnimationFrame(frame);
+        return;
+      }
       if (tween) {
         var p = clamp((now - tween.start) / (MOVE * 1000), 0, 1);
         paint(tween.from + (tween.to - tween.from) * ease(p));
