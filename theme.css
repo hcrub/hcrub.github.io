@@ -314,6 +314,8 @@ a.proofchip:hover { border-color: var(--accent); transform: translateY(-1px); }
 .blog-post__body h3 { margin: 1.75rem 0 0.6rem; color: var(--text); text-transform: none; letter-spacing: 0; font-size: 18px; }
 .blog-post__body ul, .blog-post__body ol { padding-left: 1.5rem; margin-bottom: 1.3em; list-style: revert; }
 .blog-post__body li { margin-bottom: 0.4em; }
+.blog-post__note { border: 1px solid var(--border); border-left: 3px solid var(--warm); border-radius: var(--r); background: var(--surface); padding: 0.8rem 1rem; margin-bottom: 1.3em; font-size: 14px; line-height: 1.6; }
+.blog-post__note strong { color: var(--text); }
 .blog-post__body a { color: var(--accent); }
 .blog-post__body a:hover { text-decoration: underline; }
 .blog-post__body pre { background: #0b0f14; color: #d7dee8; border: 1px solid var(--border); border-radius: var(--r); padding: 1.1rem 1.3rem; overflow-x: auto; margin-bottom: 1.6em; font-size: 13.5px; line-height: 1.6; }
