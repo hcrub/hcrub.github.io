@@ -115,17 +115,15 @@ p { color: var(--text-2); }
 /* ---------- Hero ---------- */
 .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--border); background: var(--bg-deep) var(--hero-banner) right center / cover no-repeat; }
 .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, var(--bg-deep) 28%, rgba(13, 18, 24, 0.55) 62%, rgba(13, 18, 24, 0.1)); }
-.hero__in { position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; padding: 28px var(--s5) 16px; display: grid; grid-template-columns: 1fr 200px; gap: var(--s5); align-items: center; }
+.hero__in { position: relative; z-index: 1; max-width: var(--max); margin: 0 auto; padding: 28px var(--s5) 16px; display: grid; grid-template-columns: 1fr 280px; gap: var(--s5); align-items: center; }
 .hero__in > div { min-width: 0; }
 .eyebrow { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); margin-bottom: var(--s3); }
 .hero .title { margin-bottom: 6px; font-size: 40px; }
 .hero .through { font-size: 18px; font-weight: 600; margin-bottom: 8px; letter-spacing: -0.01em; }
 .hero p { font-size: 14.5px; line-height: 1.4; max-width: 62ch; }
 .cta { display: flex; gap: 10px; margin-top: 12px; }
-.portrait { justify-self: end; display: grid; justify-items: center; gap: 8px; }
-.portrait img { width: 148px; height: 148px; border-radius: 20px; object-fit: cover; border: 1px solid rgba(95, 208, 212, 0.35); box-shadow: 0 0 0 6px rgba(95, 208, 212, 0.06), 0 16px 32px rgba(0, 0, 0, 0.45); }
-.portrait .tag { padding: 8px 14px; border-radius: var(--r); background: rgba(23, 29, 37, 0.92); border: 1px solid var(--border-strong); font-size: 13px; font-weight: 600; backdrop-filter: blur(6px); white-space: nowrap; }
-.portrait .tag b { color: var(--accent); font-weight: 700; }
+.portrait { justify-self: end; }
+.portrait img { width: 252px; height: 252px; border-radius: 28px; object-fit: cover; border: 1px solid rgba(95, 208, 212, 0.35); box-shadow: 0 0 0 6px rgba(95, 208, 212, 0.06), 0 16px 32px rgba(0, 0, 0, 0.45); }
 
 .main { max-width: var(--max); margin: 0 auto; padding: var(--s7) var(--s5) 80px; }
 .section { margin-top: var(--s7); }
@@ -355,10 +353,10 @@ a.proofchip:hover { border-color: var(--accent); transform: translateY(-1px); }
 }
 
 @media (max-width: 1100px) {
-  .hero__in { grid-template-columns: 1fr 168px; padding: 24px var(--s5) 14px; }
+  .hero__in { grid-template-columns: 1fr 240px; padding: 24px var(--s5) 14px; }
   .reel__track { grid-auto-columns: 31.5%; }
   .skill-grid { grid-template-columns: 1fr; }
-  .portrait img { width: 132px; height: 132px; }
+  .portrait img { width: 222px; height: 222px; }
   .hero .title { font-size: 34px; }
   .stage, .card.flip .stage { grid-template-columns: 1fr; gap: var(--s5); padding: var(--s5); }
   .card.flip .stage .intro { order: 0; }
@@ -391,8 +389,8 @@ a.proofchip:hover { border-color: var(--accent); transform: translateY(-1px); }
   .skill-pipe { display: none; }
   .skill-phones { min-height: 200px; }
   .skill-foot { grid-template-columns: 1fr; }
-  .portrait { order: -1; justify-self: start; justify-items: start; }
-  .portrait img { width: 88px; height: 88px; border-radius: 16px; }
+  .portrait { order: -1; justify-self: start; }
+  .portrait img { width: 150px; height: 150px; border-radius: 22px; }
   .hero .title { font-size: 30px; }
   .hero .through { font-size: 16px; }
   .hero p { font-size: 14px; }
