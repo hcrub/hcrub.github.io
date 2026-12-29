@@ -264,7 +264,22 @@ a.proofchip:hover { border-color: var(--accent); transform: translateY(-1px); }
 .quote small { display: block; margin-top: 4px; color: var(--muted); font-size: 12.5px; }
 .quotes { display: grid; gap: 12px; }
 
-.writing { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--s3); }
+/* Related writing: one scrolling row. A partial cell, an edge fade, and quiet arrows hint at more. */
+@property --fade-r { syntax: "<length>"; inherits: false; initial-value: 0px; }
+.block--writing { position: relative; min-width: 0; }
+.writing { display: flex; gap: var(--s3); overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; mask-image: linear-gradient(90deg, #000 calc(100% - var(--fade-r)), transparent 100%); transition: --fade-r 260ms ease; }
+.writing::-webkit-scrollbar { display: none; }
+.writing.has-next { --fade-r: 88px; }
+.writing > .wpost { flex: 0 0 calc((100% - 3 * var(--s3)) / 3.3); min-width: 0; scroll-snap-align: start; }
+.writing > .wpost:focus-visible { outline-offset: -2px; }
+.js .writing > .wpost { opacity: 0; transform: translateY(6px); transition: border-color var(--t), opacity 0.5s ease calc(var(--i, 0) * 70ms), transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) calc(var(--i, 0) * 70ms); }
+.js .writing.in > .wpost { opacity: 1; transform: none; }
+.writing-nav { position: absolute; top: -4px; right: 0; display: flex; gap: 2px; padding-left: var(--s2); background: var(--surface); }
+.writing-nav[hidden] { display: none; }
+.writing-btn { display: grid; place-items: center; width: 24px; height: 24px; border: 0; border-radius: 6px; background: none; color: var(--muted); cursor: pointer; transition: color var(--t), background var(--t), opacity var(--t); }
+.writing-btn:hover { color: var(--accent); background: var(--accent-soft); }
+.writing-btn[aria-disabled="true"] { opacity: 0.3; pointer-events: none; }
+.writing-btn svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
 .wpost { display: flex; gap: var(--s3); padding: 8px; border: 1px solid var(--border); border-radius: var(--r); background: var(--surface-2); transition: border-color var(--t); }
 .wpost:hover { border-color: var(--accent); }
 .wpost img { width: 64px; height: 64px; border-radius: 6px; object-fit: cover; flex: none; }
@@ -408,7 +423,9 @@ a.proofchip:hover { border-color: var(--accent); transform: translateY(-1px); }
   .foot { padding: 0 var(--s4) var(--s4); gap: var(--s4); }
   .glance dd { font-size: 13.5px; }
   .miles li { grid-template-columns: 66px 1fr; }
-  .writing { grid-template-columns: 1fr; }
+  .writing > .wpost { flex-basis: min(80%, 300px); }
+  .writing.has-next { --fade-r: 48px; }
+  .writing-nav { display: none; }
   .eduGrid { grid-template-columns: 1fr; }
 
   .blog-card { grid-template-columns: 1fr; gap: var(--s3); }
